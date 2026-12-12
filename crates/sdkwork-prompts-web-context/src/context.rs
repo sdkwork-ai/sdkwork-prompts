@@ -77,6 +77,14 @@ where
             return Ok(PromptsCtx(ctx));
         }
 
+        // A framework-owned request context means the standard auth
+        // pipeline ran. Never fall back to caller-controlled identity
+        // headers (or the dev default identity) in that case; the
+        // injector failing to resolve a context is a hard 401.
+        if parts.extensions.get::<sdkwork_web_core::WebRequestContext>().is_some() {
+            return Err(StatusCode::UNAUTHORIZED);
+        }
+
         Ok(PromptsCtx(build_context(&parts.headers)))
     }
 }
