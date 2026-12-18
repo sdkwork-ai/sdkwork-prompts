@@ -21,3 +21,6 @@ serde_json = { workspace = true }
 sha2 = "0.10"
 async-trait = { workspace = true }
 chrono = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

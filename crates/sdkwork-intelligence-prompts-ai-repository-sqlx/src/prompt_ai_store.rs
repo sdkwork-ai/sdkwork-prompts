@@ -50,7 +50,7 @@ async fn list_prompts(pool: &PgPool, query: ListPromptsQuery) -> PromptAiResult<
           AND ($6::integer IS NULL OR p.status = $6)
           AND ($7::bigint IS NULL OR p.category_id = $7)
           AND ($8::text IS NULL OR p.category_code = $8)
-        ORDER BY p.updated_at DESC NULLS LAST, p.id DESC
+        ORDER BY p.created_at DESC, p.id DESC
         LIMIT $9 OFFSET $10
         "#,
     )
@@ -196,7 +196,7 @@ async fn list_versions(
           AND organization_id = $2
           AND prompt_id = $3
           AND deleted_at IS NULL
-        ORDER BY created_at DESC NULLS LAST, id DESC
+        ORDER BY created_at DESC, id DESC
         "#,
     )
     .bind(query.subject.tenant_id)
@@ -365,7 +365,7 @@ async fn list_bindings(
           AND organization_id = $2
           AND prompt_id = $3
           AND deleted_at IS NULL
-        ORDER BY priority ASC, id ASC
+        ORDER BY created_at DESC, id DESC
         "#,
     )
     .bind(query.subject.tenant_id)
@@ -656,7 +656,7 @@ async fn ensure_prompt_exists(
 ) -> PromptAiResult<()> {
     let exists: Option<i64> = sqlx::query_scalar(
         r#"
-        SELECT 1
+        SELECT 1::bigint
         FROM ai_prompt
         WHERE tenant_id = $1
           AND organization_id = $2
