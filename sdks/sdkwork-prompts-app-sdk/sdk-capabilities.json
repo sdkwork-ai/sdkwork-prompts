@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:fad2ded2aa6c43daf12ae3d57ef5bb6142aed66c038f4417ceb287108913aa0b",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-prompts-app-sdk",
+  "sdkName": "sdkwork-prompts-app-sdk",
+  "title": "SDKWork Prompts App API SDK",
+  "sdkOwner": "sdkwork-prompts",
+  "apiAuthority": "sdkwork-prompts-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/prompts-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/prompts-app-sdk",
+      "transportPackageName": "sdkwork-prompts-app-sdk-generated-typescript",
+      "workspace": "sdkwork-prompts-app-sdk-typescript",
+      "generatedOutput": "sdkwork-prompts-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-prompts-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/prompts-app-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    },
+    {
+      "language": "rust",
+      "packageName": "sdkwork-prompts-app-sdk",
+      "transportPackageName": "sdkwork-prompts-app-sdk-generated-typescript",
+      "workspace": "sdkwork-prompts-app-sdk-rust",
+      "generatedOutput": "sdkwork-prompts-app-sdk-rust/generated/server-openapi",
+      "generatedReadme": "sdkwork-prompts-app-sdk-rust/generated/server-openapi/README.md",
+      "install": "cargo add sdkwork-prompts-app-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "prompts.agentTemplates",
+      "tag": "prompts",
+      "operations": [
+        {
+          "operationId": "agentTemplates.list",
+          "callPath": "prompts.agentTemplates.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/prompts/agent_templates",
+          "auth": "dual-token",
+          "summary": "List agent prompt templates."
+        },
+        {
+          "operationId": "agentTemplates.retrieve",
+          "callPath": "prompts.agentTemplates.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/prompts/agent_templates/{templateId}",
+          "auth": "dual-token",
+          "summary": "Get agent prompt template."
+        }
+      ]
+    },
+    {
+      "name": "prompts.templates",
+      "tag": "prompts",
+      "operations": [
+        {
+          "operationId": "templates.list",
+          "callPath": "prompts.templates.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/prompts/templates",
+          "auth": "dual-token",
+          "summary": "List prompt templates."
+        },
+        {
+          "operationId": "templates.create",
+          "callPath": "prompts.templates.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/prompts/templates",
+          "auth": "dual-token",
+          "summary": "Create prompt template."
+        },
+        {
+          "operationId": "templates.retrieve",
+          "callPath": "prompts.templates.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/prompts/templates/{templateId}",
+          "auth": "dual-token",
+          "summary": "Get prompt template."
+        },
+        {
+          "operationId": "templates.update",
+          "callPath": "prompts.templates.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/prompts/templates/{templateId}",
+          "auth": "dual-token",
+          "summary": "Update prompt template metadata."
+        }
+      ]
+    },
+    {
+      "name": "prompts.templateVersions",
+      "tag": "prompts",
+      "operations": [
+        {
+          "operationId": "templateVersions.list",
+          "callPath": "prompts.templateVersions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/prompts/templates/{templateId}/versions",
+          "auth": "dual-token",
+          "summary": "List template versions."
+        },
+        {
+          "operationId": "templateVersions.create",
+          "callPath": "prompts.templateVersions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/prompts/templates/{templateId}/versions",
+          "auth": "dual-token",
+          "summary": "Create template version."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-app-sdk",
+      "role": "appbase-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/iam-app-sdk",
+        "rust": "sdkwork-iam-app-sdk"
+      }
+    },
+    {
+      "workspace": "../sdkwork-drive/sdks/sdkwork-drive-app-sdk",
+      "role": "drive-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-drive.app",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork-internal/drive-app-sdk-generated",
+        "rust": "sdkwork-drive-app-sdk-generated"
+      }
+    },
+    {
+      "workspace": "../sdkwork-search/sdks/sdkwork-search-app-sdk",
+      "role": "search-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-search-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/search-app-sdk"
+      }
+    },
+    {
+      "workspace": "../sdkwork-messaging/sdks/sdkwork-messaging-app-sdk",
+      "role": "messaging-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-messaging-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/messaging-app-sdk"
+      }
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/prompts-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-prompts-app-sdk-typescript/generated/server-openapi/README.md",
+      "sdkwork-prompts-app-sdk-rust/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node tests/sdk/prompts-sdk.test.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

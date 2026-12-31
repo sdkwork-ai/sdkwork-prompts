@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:8c0d0b714dc7d95ec62a1d95d1815822551e3a585153c431e255a896059dffe9",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-prompts-sdk",
+  "sdkName": "sdkwork-prompts-sdk",
+  "title": "SDKWork Prompts Open API SDK",
+  "sdkOwner": "sdkwork-prompts",
+  "apiAuthority": "sdkwork-prompts-open-api",
+  "apiPrefix": "/prompts/v3/api",
+  "surface": "open-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "anonymous"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/prompts-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/prompts-sdk",
+      "transportPackageName": "sdkwork-prompts-sdk-generated-typescript",
+      "workspace": "sdkwork-prompts-sdk-typescript",
+      "generatedOutput": "generated/server-openapi",
+      "generatedReadme": "generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/prompts-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    },
+    {
+      "language": "rust",
+      "packageName": "sdkwork-prompts-sdk",
+      "transportPackageName": "sdkwork-prompts-sdk-generated-typescript",
+      "workspace": "sdkwork-prompts-sdk-rust",
+      "generatedOutput": "generated/server-openapi",
+      "generatedReadme": "generated/server-openapi/README.md",
+      "install": "cargo add sdkwork-prompts-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "promptsPublic.prompts.catalog",
+      "tag": "promptsPublic",
+      "operations": [
+        {
+          "operationId": "prompts.catalog.list",
+          "callPath": "promptsPublic.prompts.catalog.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/prompts/v3/api/prompts/catalog",
+          "auth": "anonymous",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/prompts-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "generated/server-openapi/README.md",
+      "generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node tests/sdk/prompts-sdk.test.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

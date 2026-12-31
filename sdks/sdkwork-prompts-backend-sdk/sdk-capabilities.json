@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:95ba87a29f901cee9079b7a1ba8b714432d91d7923b2760dc7726ec8da0c4476",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-prompts-backend-sdk",
+  "sdkName": "sdkwork-prompts-backend-sdk",
+  "title": "SDKWork Prompts Backend API SDK",
+  "sdkOwner": "sdkwork-prompts",
+  "apiAuthority": "sdkwork-prompts-backend-api",
+  "apiPrefix": "/backend/v3/api",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/prompts-backend-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/prompts-backend-sdk",
+      "transportPackageName": "sdkwork-prompts-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-prompts-backend-sdk-typescript",
+      "generatedOutput": "sdkwork-prompts-backend-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-prompts-backend-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/prompts-backend-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    },
+    {
+      "language": "rust",
+      "packageName": "sdkwork-prompts-backend-sdk",
+      "transportPackageName": "sdkwork-prompts-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-prompts-backend-sdk-rust",
+      "generatedOutput": "sdkwork-prompts-backend-sdk-rust/generated/server-openapi",
+      "generatedReadme": "sdkwork-prompts-backend-sdk-rust/generated/server-openapi/README.md",
+      "install": "cargo add sdkwork-prompts-backend-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "promptsAdmin.prompts.admin.bindings",
+      "tag": "promptsAdmin",
+      "operations": [
+        {
+          "operationId": "prompts.admin.bindings.list",
+          "callPath": "promptsAdmin.prompts.admin.bindings.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/prompts/{promptId}/bindings",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "prompts.admin.bindings.create",
+          "callPath": "promptsAdmin.prompts.admin.bindings.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/prompts/{promptId}/bindings",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "prompts.admin.bindings.update",
+          "callPath": "promptsAdmin.prompts.admin.bindings.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/backend/v3/api/prompts/bindings/{bindingId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "promptsAdmin.prompts.admin.definitions",
+      "tag": "promptsAdmin",
+      "operations": [
+        {
+          "operationId": "prompts.admin.definitions.list",
+          "callPath": "promptsAdmin.prompts.admin.definitions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/prompts",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "prompts.admin.definitions.create",
+          "callPath": "promptsAdmin.prompts.admin.definitions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/prompts",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "promptsAdmin.prompts.admin.versions",
+      "tag": "promptsAdmin",
+      "operations": [
+        {
+          "operationId": "prompts.admin.versions.list",
+          "callPath": "promptsAdmin.prompts.admin.versions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/prompts/{promptId}/versions",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "prompts.admin.versions.create",
+          "callPath": "promptsAdmin.prompts.admin.versions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/prompts/{promptId}/versions",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "prompts.admin.versions.publish",
+          "callPath": "promptsAdmin.prompts.admin.versions.publish",
+          "action": "publish",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/prompts/versions/{versionId}/publish",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "prompts.admin.versions.render",
+          "callPath": "promptsAdmin.prompts.admin.versions.render",
+          "action": "render",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/prompts/versions/{versionId}/render",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-backend-sdk",
+      "role": "appbase-backend-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-backend-api",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/iam-backend-sdk",
+        "rust": "sdkwork-iam-backend-sdk"
+      }
+    },
+    {
+      "workspace": "../sdkwork-drive/sdks/sdkwork-drive-backend-sdk",
+      "role": "drive-backend-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-drive.backend",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork-internal/drive-backend-sdk-generated",
+        "rust": "sdkwork-drive-backend-sdk-generated"
+      }
+    },
+    {
+      "workspace": "../sdkwork-search/sdks/sdkwork-search-backend-sdk",
+      "role": "search-backend-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-search-backend-api",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/search-backend-sdk"
+      }
+    },
+    {
+      "workspace": "../sdkwork-messaging/sdks/sdkwork-messaging-backend-sdk",
+      "role": "messaging-backend-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-messaging-backend-api",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/messaging-backend-sdk"
+      }
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/prompts-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-prompts-backend-sdk-typescript/generated/server-openapi/README.md",
+      "sdkwork-prompts-backend-sdk-rust/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node tests/sdk/prompts-sdk.test.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
